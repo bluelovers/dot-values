@@ -1,7 +1,9 @@
+/// <reference types="node" />
 /**
  * Created by User on 2020/1/12.
  */
 
+import { describe, it, type TestContext } from 'node:test';
 import { get } from '..';
 import { readDeepFixture } from './fixtures/read-deep';
 
@@ -10,7 +12,7 @@ let testData = readDeepFixture();
 describe(`test deep.json`, () =>
 {
 	// @ts-ignore
-	it(`get a.b.c.arr.*.d`, function ()
+	it(`get a.b.c.arr.*.d`, (t: TestContext) =>
 	{
 
 		let actual = get(testData, 'a.b.c.arr.*.d');
@@ -26,13 +28,13 @@ describe(`test deep.json`, () =>
 			},
 		];
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 
 	});
 
 	// @ts-ignore
-	it(`get a.b.c.arr.0.d`, async function ()
+	it(`get a.b.c.arr.0.d`, async (t: TestContext) =>
 	{
 
 		let actual = get(testData, 'a.b.c.arr.0.d');
@@ -40,13 +42,13 @@ describe(`test deep.json`, () =>
 			e: { arr: [{ f: true }, { f: true }] },
 		};
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 
 	});
 
 	// @ts-ignore
-	it(`get a.b\\.c.arr.2`, async function ()
+	it(`get a.b\\.c.arr.2`, async (t: TestContext) =>
 	{
 
 		let actual = get(testData, 'a.b\\.c.arr.2');
@@ -57,13 +59,13 @@ describe(`test deep.json`, () =>
 			y: true,
 		};
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 
 	});
 
 	// @ts-ignore
-	it(`get a.b\\\.c.arr.2`, async function ()
+	it(`get a.b\\\.c.arr.2`, async (t: TestContext) =>
 	{
 
 		let actual = get(testData, 'a.b\\\.c.arr.2');
@@ -74,13 +76,13 @@ describe(`test deep.json`, () =>
 			y: true,
 		};
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 
 	});
 
 	// @ts-ignore
-	it(`get a.b\\\\.c.arr.2`, async function ()
+	it(`get a.b\\\\.c.arr.2`, async (t: TestContext) =>
 	{
 
 		let actual = get(testData, 'a.b\\\\.c.arr.2');
@@ -91,13 +93,13 @@ describe(`test deep.json`, () =>
 			z: true,
 		};
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 
 	});
 
 	// @ts-ignore
-	it(`get a.b\\\\\\.c.arr.2`, async function ()
+	it(`get a.b\\\\\\.c.arr.2`, async (t: TestContext) =>
 	{
 
 		let actual = get(testData, 'a.b\\\\\\.c.arr.2');
@@ -108,8 +110,8 @@ describe(`test deep.json`, () =>
 			w: true,
 		};
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 
 	});
 

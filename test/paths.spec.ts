@@ -1,61 +1,63 @@
+/// <reference types="node" />
+import { describe, test, type TestContext } from 'node:test';
 import { p } from '../lib/util';
 
 describe(`check supported path`, () =>
 {
 
-	test(`symbol`, () =>
+	test(`symbol`, (t: TestContext) =>
 	{
 		const key = Symbol('foo');
 
 		let actual = p(key);
 		let expected = [key];
 
-		expect(actual).toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.snapshot(actual);
 
 	});
 
-	test(`array`, () =>
+	test(`array`, (t: TestContext) =>
 	{
 		const key = ['b', 'c', 'd'];
 
 		let actual = p(key);
 		let expected = ['b', 'c', 'd'];
 
-		expect(actual).toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.snapshot(actual);
 
 	});
 
-	test(`b.c.d`, () =>
+	test(`b.c.d`, (t: TestContext) =>
 	{
 		const key = 'b.c.d';
 
 		let actual = p(key);
 		let expected = ['b', 'c', 'd'];
 
-		expect(actual).toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.snapshot(actual);
 
 	});
 
-	test(`allow keys to be whitespace`, () =>
+	test(`allow keys to be whitespace`, (t: TestContext) =>
 	{
 		const key = 'a. .a';
 
 		let actual = p(key);
 		let expected = ['a', ' ', 'a'];
 
-		expect(actual).toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.snapshot(actual);
 
 	});
 
-	test(`a\\.b.c.d.e`, () =>
+	test(`a\\.b.c.d.e`, (t: TestContext) =>
 	{
 		const key = 'a\\.b.c.d.e';
 
@@ -67,13 +69,13 @@ describe(`check supported path`, () =>
 			"e"
 		];
 
-		expect(actual).toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.snapshot(actual);
 
 	});
 
-	test(`e\\.f\\.g`, () =>
+	test(`e\\.f\\.g`, (t: TestContext) =>
 	{
 		const key = 'e\\.f\\.g';
 
@@ -82,22 +84,22 @@ describe(`check supported path`, () =>
 			"e.f.g"
 		];
 
-		expect(actual).toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.snapshot(actual);
 
 	});
 
-	test(`a.{b.c}.{d.e}`, () =>
+	test(`a.{b.c}.{d.e}`, (t: TestContext) =>
 	{
 		const key = 'a.{b.c}.{d.e}';
 
 		let actual = p(key);
 		let expected = [ 'a', '{b', 'c}', '{d', 'e}' ];
 
-		expect(actual).toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.snapshot(actual);
 
 	});
 

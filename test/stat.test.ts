@@ -1,7 +1,9 @@
+/// <reference types="node" />
 /**
  * Created by User on 2020/1/12.
  */
 
+import { describe, it, type TestContext } from 'node:test';
 import { get } from '..';
 import { readDeepFixture } from './fixtures/read-deep';
 
@@ -9,7 +11,7 @@ let testData = readDeepFixture();
 
 describe(`test * in object`, () =>
 {
-	it(`get a.*.c`, function ()
+	it(`get a.*.c`, (t: TestContext) =>
 	{
 		let actual = get(testData, 'a.*.c');
 		let expected = [
@@ -65,11 +67,11 @@ describe(`test * in object`, () =>
 			},
 		];
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 	});
 
-	it(`get a.*`, function ()
+	it(`get a.*`, (t: TestContext) =>
 	{
 		//console.log('it:inner', currentTest.title);
 		//console.log('it:inner', currentTest.fullTitle());
@@ -166,7 +168,7 @@ describe(`test * in object`, () =>
 			},
 		];
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 	});
 });

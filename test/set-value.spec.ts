@@ -1,5 +1,6 @@
 // @ts-nocheck
 
+import { describe, it, type TestContext } from 'node:test';
 import set from '../lib/set';
 import split from 'split-string';
 
@@ -7,100 +8,100 @@ describe('set-value', () =>
 {
 	describe.skip('unsafe properties', () =>
 	{
-		it('should not allow setting constructor', () =>
+		it('should not allow setting constructor', (t: TestContext) =>
 		{
-			expect(() => set({}, 'a.constructor.b', 'c')).toThrow();
-			expect(() => set({}, 'a.constructor', 'c')).toThrow();
-			expect(() => set({}, 'constructor', 'c')).toThrow();
+			t.assert.throws(() => set({}, 'a.constructor.b', 'c'));
+			t.assert.throws(() => set({}, 'a.constructor', 'c'));
+			t.assert.throws(() => set({}, 'constructor', 'c'));
 		});
 
-		it('should not allow setting prototype', () =>
+		it('should not allow setting prototype', (t: TestContext) =>
 		{
-			expect(() => set({}, 'a.prototype.b', 'c')).toThrow();
-			expect(() => set({}, 'a.prototype', 'c')).toThrow();
-			expect(() => set({}, 'prototype', 'c')).toThrow();
+			t.assert.throws(() => set({}, 'a.prototype.b', 'c'));
+			t.assert.throws(() => set({}, 'a.prototype', 'c'));
+			t.assert.throws(() => set({}, 'prototype', 'c'));
 		});
 
-		it('should not allow setting __proto__', () =>
+		it('should not allow setting __proto__', (t: TestContext) =>
 		{
-			expect(() => set({}, 'a.__proto__.b', 'c')).toThrow();
-			expect(() => set({}, 'a.__proto__', 'c')).toThrow();
-			expect(() => set({}, '__proto__', 'c')).toThrow();
+			t.assert.throws(() => set({}, '__proto__.b', 'c'));
+			t.assert.throws(() => set({}, '__proto__', 'c'));
+			t.assert.throws(() => set({}, '__proto__', 'c'));
 		});
 	});
 
 	describe('set', () =>
 	{
-		it('should return non-objects', () =>
+		it('should return non-objects', (t: TestContext) =>
 		{
 			const str = set('foo', 'a.b', 'c');
-			expect(str).toEqual('foo');
+			t.assert.strictEqual(str, 'foo');
 			const _null = set(null, 'a.b', 'c');
-			expect(_null).toEqual(null);
+			t.assert.strictEqual(_null, null);
 		});
 
-		it('should set when key is a symbol', () =>
+		it('should set when key is a symbol', (t: TestContext) =>
 		{
 			const key = Symbol('foo');
 			const obj = {};
 			set(obj, key, 'bar');
-			expect(obj[key]).toEqual('bar');
+			t.assert.strictEqual(obj[key], 'bar');
 		});
 
-		it('should set on the root of the object', () =>
+		it('should set on the root of the object', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'foo', 'bar');
-			expect(o.foo).toEqual('bar');
+			t.assert.strictEqual(o.foo, 'bar');
 		});
 
-		it('should set the specified property.', () =>
+		it('should set the specified property.', (t: TestContext) =>
 		{
-			expect(set({ a: 'aaa', b: 'b' }, 'a', 'bbb')).toEqual({ a: 'bbb', b: 'b' });
+			t.assert.deepStrictEqual(set({ a: 'aaa', b: 'b' }, 'a', 'bbb'), { a: 'bbb', b: 'b' });
 		});
 
-		it('should set a nested property', () =>
-		{
-			const o = {};
-			set(o, 'a.b', 'c');
-			expect(o.a.b).toEqual('c');
-		});
-
-		it('should set a nested property where the last key is a symbol', () =>
+		it('should set a nested property', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.b', 'c');
-			expect(o.a.b).toEqual('c');
+			t.assert.strictEqual(o.a.b, 'c');
 		});
 
-		it('should support passing an array as the key', () =>
+		it('should set a nested property where the last key is a symbol', (t: TestContext) =>
+		{
+			const o = {};
+			set(o, 'a.b', 'c');
+			t.assert.strictEqual(o.a.b, 'c');
+		});
+
+		it('should support passing an array as the key', (t: TestContext) =>
 		{
 			const actual = set({ a: 'a', b: { c: 'd' } }, ['b', 'c', 'd'], 'eee');
-			expect(actual).toEqual({ a: 'a', b: { c: { d: 'eee' } } });
+			t.assert.deepStrictEqual(actual, { a: 'a', b: { c: { d: 'eee' } } });
 		});
 
-		it('should set a deeply nested value.', () =>
+		it('should set a deeply nested value.', (t: TestContext) =>
 		{
 			const actual = set({ a: 'a', b: { c: 'd' } }, 'b.c.d', 'eee');
-			expect(actual).toEqual({ a: 'a', b: { c: { d: 'eee' } } });
+			t.assert.deepStrictEqual(actual, { a: 'a', b: { c: { d: 'eee' } } });
 		});
 
-		it('should allow keys to be whitespace', () =>
+		it('should allow keys to be whitespace', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a. .a', { y: 'z' });
-			expect(o.a[' '].a).toEqual({ y: 'z' });
+			t.assert.deepStrictEqual(o.a[' '].a, { y: 'z' });
 		});
 
-		it('should extend an array', () =>
+		it('should extend an array', (t: TestContext) =>
 		{
 			const o = { a: [] };
 			set(o, 'a.0', { y: 'z' });
-			expect(Array.isArray(o.a)).toBeTruthy();
-			expect(o.a[0]).toEqual({ y: 'z' });
+			t.assert.ok(Array.isArray(o.a));
+			t.assert.deepStrictEqual(o.a[0], { y: 'z' });
 		});
 
-		it.skip('should create an array if it does not already exist', () =>
+		it.skip('should create an array if it does not already exist', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.0.a', { y: 'z' });
@@ -108,15 +109,15 @@ describe('set-value', () =>
 			set(o, 'a.2.c', { y: 'z' });
 			set(o, 'b.0', { y: 'z' });
 			set(o, '0', { y: 'z' });
-			expect(Array.isArray(o.a)).toBeTruthy();
-			expect(o.a[0].a).toEqual({ y: 'z' });
-			expect(o.a[1].b).toEqual({ y: 'z' });
-			expect(o.a[2].c).toEqual({ y: 'z' });
-			expect(o.b).toEqual([{ y: 'z' }]);
-			expect(o['0']).toEqual({ y: 'z' });
+			t.assert.ok(Array.isArray(o.a));
+			t.assert.deepStrictEqual(o.a[0].a, { y: 'z' });
+			t.assert.deepStrictEqual(o.a[1].b, { y: 'z' });
+			t.assert.deepStrictEqual(o.a[2].c, { y: 'z' });
+			t.assert.deepStrictEqual(o.b, [{ y: 'z' }]);
+			t.assert.deepStrictEqual(o['0'], { y: 'z' });
 		});
 
-		it('should extend a function', () =>
+		it('should extend a function', (t: TestContext) =>
 		{
 			const log = () => {};
 			const warning = () => {};
@@ -124,160 +125,159 @@ describe('set-value', () =>
 
 			set(o, 'helpers.foo', log);
 			set(o, 'helpers.foo.warning', warning);
-			expect(typeof o.helpers.foo).toEqual('function');
-			expect(typeof o.helpers.foo.warning).toEqual('function');
+			t.assert.strictEqual(typeof o.helpers.foo, 'function');
+			t.assert.strictEqual(typeof o.helpers.foo.warning, 'function');
 		});
 
-		it('should extend an object in an array', () =>
+		it('should extend an object in an array', (t: TestContext) =>
 		{
 			const o = { a: [{}, {}, {}] };
 			set(o, 'a.0.a', { y: 'z' });
 			set(o, 'a.1.b', { y: 'z' });
 			set(o, 'a.2.c', { y: 'z' });
-			expect(Array.isArray(o.a)).toBeTruthy();
-			expect(o.a[0].a).toEqual({ y: 'z' });
-			expect(o.a[1].b).toEqual({ y: 'z' });
-			expect(o.a[2].c).toEqual({ y: 'z' });
+			t.assert.ok(Array.isArray(o.a));
+			t.assert.deepStrictEqual(o.a[0].a, { y: 'z' });
+			t.assert.deepStrictEqual(o.a[1].b, { y: 'z' });
+			t.assert.deepStrictEqual(o.a[2].c, { y: 'z' });
 		});
 
-		it('should create a deeply nested property if it does not already exist', () =>
+		it('should create a deeply nested property if it does not already exist', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.b.c.d.e', 'c');
-			expect(o.a.b.c.d.e).toEqual('c');
+			t.assert.strictEqual(o.a.b.c.d.e, 'c');
 		});
 
-		it('should not create a nested property if it does already exist', () =>
+		it('should not create a nested property if it does already exist', (t: TestContext) =>
 		{
 			const first = { name: 'Halle' };
 			const o = { a: first };
 			set(o, 'a.b', 'c');
-			expect(o.a.b).toEqual('c');
-			expect(o.a).toEqual(first);
-			expect(o.a.name).toEqual('Halle');
+			t.assert.strictEqual(o.a.b, 'c');
+			t.assert.deepStrictEqual(o.a, first);
+			t.assert.strictEqual(o.a.name, 'Halle');
 		});
 
-		it('should support immediate properties', () =>
+		it('should support immediate properties', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a', 'b');
-			expect(o.a).toEqual('b');
+			t.assert.strictEqual(o.a, 'b');
 		});
 
-		it('should use property paths to set nested values from the source object.', () =>
+		it('should use property paths to set nested values from the source object.', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.locals.name', { first: 'Brian' });
 			set(o, 'b.locals.name', { last: 'Woodward' });
 			set(o, 'b.locals.name.last', 'Woodward');
-			expect(o).toEqual(
+			t.assert.deepStrictEqual(
+				o,
 				{ a: { locals: { name: { first: 'Brian' } } }, b: { locals: { name: { last: 'Woodward' } } } },
 			);
 		});
 
-		it('should delete the property when value is undefined', () =>
+		it('should delete the property when value is undefined', (t: TestContext) =>
 		{
 			const fixture = {};
-			expect(set(fixture, 'a.locals.name')).toEqual({ a: { locals: {} } });
-			expect(set(fixture, 'b.locals.name')).toEqual({ b: { locals: {} }, a: { locals: {} } });
-			expect(set({ a: 'a', b: { c: 'd' } }, 'b.c')).toEqual({ a: 'a', b: {} });
+			t.assert.deepStrictEqual(set(fixture, 'a.locals.name'), { a: { locals: {} } });
+			t.assert.deepStrictEqual(set(fixture, 'b.locals.name'), { b: { locals: {} }, a: { locals: {} } });
+			t.assert.deepStrictEqual(set({ a: 'a', b: { c: 'd' } }, 'b.c'), { a: 'a', b: {} });
 		});
 
-		it.skip('should return the entire object if no property is passed.', () =>
+		it.skip('should return the entire object if no property is passed.', (t: TestContext) =>
 		{
-			expect(set({ a: 'a', b: { c: 'd' } })).toEqual({ a: 'a', b: { c: 'd' } });
+			t.assert.deepStrictEqual(set({ a: 'a', b: { c: 'd' } }), { a: 'a', b: { c: 'd' } });
 		});
 
-		it('should set non-plain objects', done =>
+		it('should set non-plain objects', async (t: TestContext) =>
 		{
 			const o = {};
 
 			set(o, 'a.b', new Date());
 			const firstDate = o.a.b.getTime();
 
-			setTimeout(function ()
-			{
-				set(o, 'a.b', new Date());
-				const secondDate = o.a.b.getTime();
+			await new Promise(resolve => setTimeout(resolve, 10));
 
-				expect(firstDate).not.toEqual(secondDate);
-				done();
-			}, 10);
+			set(o, 'a.b', new Date());
+			const secondDate = o.a.b.getTime();
+
+			t.assert.notStrictEqual(firstDate, secondDate);
 		});
 	});
 
 	describe('escaping', () =>
 	{
-		it('should not split escaped dots', () =>
+		it('should not split escaped dots', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a\\.b.c.d.e', 'c');
-			expect(o['a.b'].c.d.e).toEqual('c');
+			t.assert.strictEqual(o['a.b'].c.d.e, 'c');
 		});
 
-		it('should work with multiple escaped dots', () =>
+		it('should work with multiple escaped dots', (t: TestContext) =>
 		{
 			const obj1 = {};
 			set(obj1, 'e\\.f\\.g', 1);
-			expect(obj1['e.f.g']).toEqual(1);
+			t.assert.strictEqual(obj1['e.f.g'], 1);
 
 			const obj2 = {};
 			set(obj2, 'e\\.f.g\\.h\\.i.j', 1);
-			expect(obj2).toEqual({ 'e.f': { 'g.h.i': { j: 1 } } });
+			t.assert.deepStrictEqual(obj2, { 'e.f': { 'g.h.i': { j: 1 } } });
 		});
 
-		it('should work with multiple escaped dots', () =>
+		it('should work with multiple escaped dots', (t: TestContext) =>
 		{
 			const obj1 = {};
 			const key = Symbol('key');
 			set(obj1, [key, 'e.f', 'g'], 1);
-			expect(obj1[key]['e.f'].g).toEqual(1);
+			t.assert.strictEqual(obj1[key]['e.f'].g, 1);
 
 			const obj2 = {};
 			set(obj2, 'e\\.f.g\\.h\\.i.j', 1);
-			expect(obj2).toEqual({ 'e.f': { 'g.h.i': { j: 1 } } });
+			t.assert.deepStrictEqual(obj2, { 'e.f': { 'g.h.i': { j: 1 } } });
 		});
 	});
 
 	describe.skip('options.merge', () =>
 	{
-		it('should merge an existing value with the given value', () =>
+		it('should merge an existing value with the given value', (t: TestContext) =>
 		{
 			const o = { a: { b: { c: 'd' } } };
 			set(o, 'a.b', { y: 'z' }, { merge: true });
-			expect(o.a.b).toEqual({ c: 'd', y: 'z' });
+			t.assert.deepStrictEqual(o.a.b, { c: 'd', y: 'z' });
 
 			const obj = { foo: { bar: { baz: 'qux' } } };
 			set(obj, 'foo.bar.fez', 'zzz', { merge: true });
-			expect(obj).toEqual({ foo: { bar: { baz: 'qux', fez: 'zzz' } } });
+			t.assert.deepStrictEqual(obj, { foo: { bar: { baz: 'qux', fez: 'zzz' } } });
 		});
 
-		it('should update an object by merging values', () =>
+		it('should update an object by merging values', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a', { b: 'c' });
 			set(o, 'a', { c: 'd' }, { merge: true });
-			expect(o).toEqual({ a: { b: 'c', c: 'd' } });
+			t.assert.deepStrictEqual(o, { a: { b: 'c', c: 'd' } });
 			set(o, 'a', 'b');
-			expect(o.a).toEqual('b');
+			t.assert.strictEqual(o.a, 'b');
 		});
 	});
 
 	describe('options.preservePaths', () =>
 	{
-		it('should split properties with a forward slash when preservePaths is false', () =>
+		it('should split properties with a forward slash when preservePaths is false', (t: TestContext) =>
 		{
 			const obj = {};
 			set(obj, 'https://github.com', true, { preservePaths: false });
 
-			expect(obj).toEqual({ 'https://github': { com: true } });
+			t.assert.deepStrictEqual(obj, { 'https://github': { com: true } });
 		});
 
-		it.skip('should not split properties with a forward slash', () =>
+		it.skip('should not split properties with a forward slash', (t: TestContext) =>
 		{
 			const obj = {};
 			set(obj, 'foo/bar/baz.md', 'c');
-			expect(obj['foo/bar/baz.md']).toEqual('c');
+			t.assert.strictEqual(obj['foo/bar/baz.md'], 'c');
 		});
 	});
 
@@ -295,60 +295,60 @@ describe('set-value', () =>
 			},
 		};
 
-		it('should use simple String.split() when options.split is not defined', () =>
+		it('should use simple String.split() when options.split is not defined', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a."b.c.d".e', 'c');
-			expect(o.a['"b'].c['d"'].e).toEqual('c');
+			t.assert.strictEqual(o.a['"b'].c['d"'].e, 'c');
 		});
 
-		it('should take a custom separator', () =>
+		it('should take a custom separator', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a/b/c/d/e', 'c', { separator: '/' });
-			expect(o.a.b.c.d.e).toEqual('c');
+			t.assert.strictEqual(o.a.b.c.d.e, 'c');
 		});
 
-		it('should use a custom function to not split inside double quotes', () =>
+		it('should use a custom function to not split inside double quotes', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a."b.c.d".e', 'c', options);
-			expect(o.a['b.c.d'].e).toEqual('c');
+			t.assert.strictEqual(o.a['b.c.d'].e, 'c');
 		});
 
-		it('should use a custom function to not split inside single quotes', () =>
+		it('should use a custom function to not split inside single quotes', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, "a.'b.c.d'.e", 'c', options);
-			expect(o.a['b.c.d'].e).toEqual('c');
+			t.assert.strictEqual(o.a['b.c.d'].e, 'c');
 		});
 
-		it('should use a custom function to not split inside square brackets', () =>
+		it('should use a custom function to not split inside square brackets', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.[b.c.d].e', 'c', options);
-			expect(o.a['[b.c.d]'].e).toEqual('c');
+			t.assert.strictEqual(o.a['[b.c.d]'].e, 'c');
 		});
 
-		it('should use a custom function to not split inside parens', () =>
+		it('should use a custom function to not split inside parens', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.(b.c.d).e', 'c', options);
-			expect(o.a['(b.c.d)'].e).toEqual('c');
+			t.assert.strictEqual(o.a['(b.c.d)'].e, 'c');
 		});
 
-		it('should use a custom function to not split inside angle brackets', () =>
+		it('should use a custom function to not split inside angle brackets', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.<b.c.d>.e', 'c', options);
-			expect(o.a['<b.c.d>'].e).toEqual('c');
+			t.assert.strictEqual(o.a['<b.c.d>'].e, 'c');
 		});
 
-		it('should use a custom function to not split inside curly braces', () =>
+		it('should use a custom function to not split inside curly braces', (t: TestContext) =>
 		{
 			const o = {};
 			set(o, 'a.{b.c.d }.e', 'c', options);
-			expect(o.a['{b.c.d }'].e).toEqual('c');
+			t.assert.strictEqual(o.a['{b.c.d }'].e, 'c');
 		});
 	});
 });

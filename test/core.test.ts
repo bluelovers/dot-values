@@ -1,7 +1,9 @@
+/// <reference types="node" />
 /**
  * Created by User on 2020/1/12.
  */
 
+import { describe, it, type TestContext } from 'node:test';
 import _get, { Options } from 'get-value';
 import _set from 'set-value';
 import _has from 'has-value';
@@ -14,7 +16,7 @@ let testData = readDeepFixture();
 // @ts-ignore
 describe(`check core function support input array paths`, () =>
 {
-	it(`get`, function ()
+	it(`get`, (t: TestContext) =>
 	{
 
 		let actual = _get(testData, p('a.b.c.arr.0') as any);
@@ -25,11 +27,11 @@ describe(`check core function support input array paths`, () =>
 			x: true,
 		};
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 	});
 
-	it(`set`, function ()
+	it(`set`, (t: TestContext) =>
 	{
 
 		let expected = 999;
@@ -39,28 +41,28 @@ describe(`check core function support input array paths`, () =>
 
 		let actual = _get(testData, p('a.b.c.arr.0') as any);
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 	});
 
-	it(`has`, function ()
+	it(`has`, (t: TestContext) =>
 	{
 		// @ts-ignore
-		expect(_has(testData, p('a.b.c.arr.0'))).toBeTruthy();
+		t.assert.ok(_has(testData, p('a.b.c.arr.0')));
 		// @ts-ignore
-		expect(_has(testData, p('a.b.c.arr.99'))).toBeFalsy();
+		t.assert.ok(!_has(testData, p('a.b.c.arr.99')));
 
 	});
 
-	it(`unset`, function ()
+	it(`unset`, (t: TestContext) =>
 	{
 		let paths = p('a.b.c.arr.2');
 
-		expect(_has(testData, paths as any)).toBeTruthy();
+		t.assert.ok(_has(testData, paths as any));
 
-		expect(_unset(testData, paths as any)).toBeTruthy();
+		t.assert.ok(_unset(testData, paths as any));
 
-		expect(_has(testData, paths as any)).toBeFalsy();
+		t.assert.ok(!_has(testData, paths as any));
 
 	});
 
@@ -70,7 +72,7 @@ describe(`check core function support input array paths`, () =>
 describe(`check core function support escape path`, () =>
 {
 
-	it(`get`, function ()
+	it(`get`, (t: TestContext) =>
 	{
 
 		let actual = _get(testData, 'a.b\\.c.arr.0');
@@ -81,11 +83,11 @@ describe(`check core function support escape path`, () =>
 			y: true,
 		};
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 	});
 
-	it(`set`, function ()
+	it(`set`, (t: TestContext) =>
 	{
 		let paths = 'a.b\\.c.arr.0';
 
@@ -96,28 +98,28 @@ describe(`check core function support escape path`, () =>
 
 		let actual = _get(testData, paths);
 
-		expect(actual).toStrictEqual(expected);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+		t.assert.snapshot(actual);
 	});
 
-	it(`has`, function ()
+	it(`has`, (t: TestContext) =>
 	{
 		// @ts-ignore
-		expect(_has(testData, 'a.b\\.c.arr.0')).toBeTruthy();
+		t.assert.ok(_has(testData, 'a.b\\.c.arr.0'));
 		// @ts-ignore
-		expect(_has(testData, 'a.b\\.c.arr.99')).toBeFalsy();
+		t.assert.ok(!_has(testData, 'a.b\\.c.arr.99'));
 
 	});
 
-	it(`unset`, function ()
+	it(`unset`, (t: TestContext) =>
 	{
 		let paths = 'a.b\\.c.arr.2';
 
 		//console.dir(p(paths))
 
-		expect(_has(testData, paths as any)).toBeTruthy();
+		t.assert.ok(_has(testData, paths as any));
 
-		expect(_get(testData, paths as any)).toStrictEqual({
+		t.assert.deepStrictEqual(_get(testData, paths as any), {
 				d: {
 					e: { arr: [{ f: false }, { f: false }] },
 				},
@@ -125,11 +127,10 @@ describe(`check core function support escape path`, () =>
 			},
 		);
 
-		expect(_unset(testData, paths as any)).toBeTruthy();
+		t.assert.ok(_unset(testData, paths as any));
 
-		expect(_has(testData, paths as any)).toBeFalsy();
+		t.assert.ok(!_has(testData, paths as any));
 
 	});
 
 })
-
