@@ -3,6 +3,37 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.2](https://github.com/bluelovers/dot-values/compare/dot-values2@2.0.7...dot-values2@3.0.2) (2026-12-18)
+
+
+
+### 🐛　Bug Fixes
+
+* **lib:** 移除 get-value 的 Options 類型引用並更新測試指令 ([184b1d8](https://github.com/bluelovers/dot-values/commit/184b1d897c0f32d8b982239b5418fa3c12d07a0d))
+
+
+### 🚨　Tests
+
+* 重構測試測試資料讀取方式 ([8d4403e](https://github.com/bluelovers/dot-values/commit/8d4403ec3bcbec006823f88c52334a4bda87626a))
+
+
+### 🛠　Build System
+
+* update build ([c1a756d](https://github.com/bluelovers/dot-values/commit/c1a756d2a2c3b2a57a91bd51588e65e6aebe2087))
+* **deps:** 更新依賴版本並遷移測試框架至 node:test ([27ac02e](https://github.com/bluelovers/dot-values/commit/27ac02ec76793411b358becc23b6a672ed93ec24))
+
+
+### ♻️　Chores
+
+* **release:** 發佈 3.0.0 版本 ([9f05466](https://github.com/bluelovers/dot-values/commit/9f05466259e43ab69ab644f3e90a39d2c7304e03))
+
+
+### 🔖　Miscellaneous
+
+* . ([da9475e](https://github.com/bluelovers/dot-values/commit/da9475e4677ba2718dd3c012983d58839e45523d))
+
+
+
 ## [2.0.7](https://github.com/bluelovers/dot-values/compare/dot-values2@2.0.6...dot-values2@2.0.7) (2024-03-03)
 
 
