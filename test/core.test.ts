@@ -7,8 +7,9 @@ import _set from 'set-value';
 import _has from 'has-value';
 import _unset from "../lib/core/unset";
 import { p, b } from '../lib/util';
+import { readDeepFixture } from './fixtures/read-deep';
 
-let testData = JSON.parse(JSON.stringify(require('./deep.json'))) as typeof import('./deep.json');
+let testData = readDeepFixture();
 
 // @ts-ignore
 describe(`check core function support input array paths`, () =>

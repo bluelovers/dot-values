@@ -1,9 +1,13 @@
 {
-  "extends": "@bluelovers/tsconfig/esm/esModuleInterop",
+  "extends": "../tsconfig.json",
   "compilerOptions": {
     "noImplicitAny": true,
     "inlineSourceMap": false,
     "sourceMap": true,
     "noEmit": true
-  }
+  },
+  "include": [
+    "../**/*.ts",
+    "**/*.ts"
+  ]
 }

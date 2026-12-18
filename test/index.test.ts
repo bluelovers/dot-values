@@ -3,8 +3,9 @@
  */
 
 import { get } from '..';
+import { readDeepFixture } from './fixtures/read-deep';
 
-let testData = JSON.parse(JSON.stringify(require('./deep.json'))) as typeof import('./deep.json');
+let testData = readDeepFixture();
 
 describe(`test deep.json`, () =>
 {
