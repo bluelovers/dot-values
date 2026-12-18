@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.7](https://github.com/bluelovers/dot-values/compare/dot-values2@3.0.4...dot-values2@3.0.7) (2026-12-18)
+
+
+
+### ♻️　Chores
+
+* **release:** publish ([67431b7](https://github.com/bluelovers/dot-values/commit/67431b759f82680599aceda862ed8adeaf68266d))
+
+
+
 ## [3.0.4](https://github.com/bluelovers/dot-values/compare/dot-values2@3.0.4...dot-values2@3.0.4) (2026-12-18)
 
 **Note:** Version bump only for package dot-values2
