@@ -1,4 +1,3 @@
-/// <reference path="../module.d.ts" />
 import _get from 'get-value';
 import _set from 'set-value';
 import _has from 'has-value';
