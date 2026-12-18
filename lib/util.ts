@@ -1,5 +1,5 @@
 /// <reference path="../module.d.ts" />
-import _get, { Options } from 'get-value';
+import _get from 'get-value';
 import _set from 'set-value';
 import _has from 'has-value';
 import _unset from 'unset-value';
