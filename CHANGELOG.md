@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.8](https://github.com/bluelovers/dot-values/compare/dot-values2@3.0.7...dot-values2@3.0.8) (2026-12-19)
+
+
+
+### 📦　Code Refactoring
+
+* **util:** 優化 IInputPaths 型定義以提升開發體驗 ([2a60844](https://github.com/bluelovers/dot-values/commit/2a60844f1096c83a884aa57f38ffe1f530a6e09c))
+
+
+### 📚　Documentation
+
+* **lib:** 新增 API 使用說明與 JSDoc 文件 ([fd47172](https://github.com/bluelovers/dot-values/commit/fd4717259d0c2815459fe1395aac765661570068))
+
+
+### 🛠　Build System
+
+* update build ([13934ff](https://github.com/bluelovers/dot-values/commit/13934ff026258bd6d59e3d96f078aa7604a82cd9))
+
+
+
 ## [3.0.7](https://github.com/bluelovers/dot-values/compare/dot-values2@3.0.4...dot-values2@3.0.7) (2026-12-18)
 
 
