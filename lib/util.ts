@@ -11,6 +11,10 @@ import { IPathsInput } from './types';
 
 const SymStar = Symbol('*');
 
+/**
+ * Path accepted by `get`/`has`/`set`/`unset`: a dot-joined string (split on `.`),
+ * or an array where each element is one path segment; `*` marks a wildcard segment in either form.
+ */
 export type IInputPaths = (string & {}) | ITSKeys[];
 
 const splitSpecific = escapeSplit({ delimiter: '.', escaper: '\\' });
