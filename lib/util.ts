@@ -11,11 +11,11 @@ import { IPathsInput } from './types';
 
 const SymStar = Symbol('*');
 
-export type IInputPaths = string | ITSKeys[];
+export type IInputPaths = (string & {}) | ITSKeys[];
 
 const splitSpecific = escapeSplit({ delimiter: '.', escaper: '\\' });
 
-export function r<T, F extends typeof _get | typeof _set | typeof _has | typeof _unset>(fn: F, target: unknown | unknown[], paths: string | ITSKeys[], extra?: Parameters<F>[2], result?: T[]): T | T[]
+export function r<T, F extends typeof _get | typeof _set | typeof _has | typeof _unset>(fn: F, target: unknown | unknown[], paths: IInputPaths, extra?: Parameters<F>[2], result?: T[]): T | T[]
 {
 	paths = p(paths);
 	return r0(fn, target, paths, extra, result);
@@ -93,7 +93,7 @@ export function ObjectKeysExtra(obj: object, options: {
 /**
  * handle input to paths
  *
- * @param {string | ITSKeys[]} paths
+ * @param {IInputPaths} paths
  * @returns {ITSKeys[]}
  */
 export function p(paths: IPathsInput): ITSKeys[]
