@@ -4,8 +4,12 @@ import _has from 'has-value';
 import _unset from 'unset-value';
 import { ITSKeys } from 'ts-type/lib/type/base';
 import { IPathsInput } from './types';
-export type IInputPaths = string | ITSKeys[];
-export declare function r<T, F extends typeof _get | typeof _set | typeof _has | typeof _unset>(fn: F, target: unknown | unknown[], paths: string | ITSKeys[], extra?: Parameters<F>[2], result?: T[]): T | T[];
+/**
+ * Path accepted by `get`/`has`/`set`/`unset`: a dot-joined string (split on `.`),
+ * or an array where each element is one path segment; `*` marks a wildcard segment in either form.
+ */
+export type IInputPaths = (string & {}) | ITSKeys[];
+export declare function r<T, F extends typeof _get | typeof _set | typeof _has | typeof _unset>(fn: F, target: unknown | unknown[], paths: IInputPaths, extra?: Parameters<F>[2], result?: T[]): T | T[];
 export declare function r0<T, F extends typeof _get | typeof _set | typeof _has | typeof _unset>(fn: F, target: unknown | unknown[], paths: ITSKeys[], extra?: Parameters<F>[2], result?: T[]): T | T[];
 export declare function ObjectKeysExtra(obj: object, options?: {
     /**
@@ -20,7 +24,7 @@ export declare function ObjectKeysExtra(obj: object, options?: {
 /**
  * handle input to paths
  *
- * @param {string | ITSKeys[]} paths
+ * @param {IInputPaths} paths
  * @returns {ITSKeys[]}
  */
 export declare function p(paths: IPathsInput): ITSKeys[];

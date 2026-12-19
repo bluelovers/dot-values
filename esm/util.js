@@ -49,7 +49,7 @@ export function ObjectKeysExtra(obj, options = {}) {
 /**
  * handle input to paths
  *
- * @param {string | ITSKeys[]} paths
+ * @param {IInputPaths} paths
  * @returns {ITSKeys[]}
  */
 export function p(paths) {
